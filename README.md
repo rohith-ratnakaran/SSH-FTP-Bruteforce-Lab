@@ -1,6 +1,6 @@
 # SSH-FTP-Bruteforce-Lab
 Reconnaissance and credential brute-force lab against Metasploitable using Nmap, Hydra, and Wireshark.
-# FTP Brute Force Lab — Metasploitable (Hydra + Wireshark)
+# SSH-FTP Brute Force Lab — Metasploitable (Hydra + Wireshark)
 
 A hands-on lab demonstrating reconnaissance, a credential brute-force attack, and full network-traffic analysis against a deliberately vulnerable target (Metasploitable 2), using Kali Linux, Nmap, Hydra, and Wireshark.
 
@@ -14,7 +14,7 @@ A hands-on lab demonstrating reconnaissance, a credential brute-force attack, an
 
 ## Full report
 
-All steps, commands, and 15 annotated screenshots are documented in the full PDF report: `FTP-Brute-Force-Lab-Report.pdf` (in this repo).
+All steps, commands, and 15 annotated screenshots are documented in the full PDF report: `SSH-FTP Brute Force Lab — Metasploitable (Hydra + Wireshark).pdf` (in this repo).
 
 ## Tools used
 
