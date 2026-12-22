@@ -14,7 +14,7 @@ A hands-on lab demonstrating reconnaissance, a credential brute-force attack, an
 
 ## Full report
 
-All steps, commands, and 15 annotated screenshots are documented in the full PDF report: `SSH-FTP Brute Force Lab — Metasploitable (Hydra + Wireshark).pdf` (in this repo).
+All steps, commands, and 15 annotated screenshots are documented in the full PDF report: `SSH-FTP Brute Force Lab — Metasploitable (Hydra + Wireshark).pdf` and also available as Markdown file (in this repo).
 
 ## Tools used
 
