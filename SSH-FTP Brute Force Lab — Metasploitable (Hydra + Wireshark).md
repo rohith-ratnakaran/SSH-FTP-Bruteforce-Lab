@@ -14,11 +14,11 @@ Dec 20, 2026 - Rohith Ratnakaran
 
 Before the attack, Wireshark was set to capture only traffic to/from the target (capture filter `host 10.0.2.5` on `eth0`), and a plain ping confirmed the filter was isolating the right host: five ICMP echo requests sent, five replies received, 0% packet loss.
 
-![Figure 1. Ping from Kali to 10.0.2.5 — five packets sent, zero packet loss.](screenshots/s1.png)
+![Figure 1. Ping from Kali to 10.0.2.5 — five packets sent, zero packet loss.](Screenshots/s1.png)
 
 *Figure 1. Ping from Kali to 10.0.2.5 — five packets sent, zero packet loss.*
 
-![Figure 2. The same ping, confirmed in Wireshark with the capture filter host 10.0.2.5 applied.](screenshots/s2.png)
+![Figure 2. The same ping, confirmed in Wireshark with the capture filter host 10.0.2.5 applied.](Screenshots/s2.png)
 
 *Figure 2. The same ping, confirmed in Wireshark with the capture filter host 10.0.2.5 applied.*
 
@@ -28,11 +28,11 @@ Command: `nmap -sV 10.0.2.5`
 
 The scan found 23 open ports, including FTP (vsftpd 2.3.4) on port 21 and OpenSSH 4.7p1 on port 22, both outdated versions typical of Metasploitable’s deliberately vulnerable build. In Wireshark, the scan showed up as a rapid burst of connection attempts from the Kali IP to many different destination ports in a very short window, followed by a sequence of different protocol probes (DNS, HTTP, Portmap, NBSS, SMB, Rlogin, RMI) against the same target — the fingerprint of a service-version detection scan.
 
-![Figure 3. Nmap service-version scan showing FTP, SSH, and other open ports on Metasploitable.](screenshots/s3.png)
+![Figure 3. Nmap service-version scan showing FTP, SSH, and other open ports on Metasploitable.](Screenshots/s3.png)
 
 *Figure 3. Nmap service-version scan showing FTP, SSH, and other open ports on Metasploitable.*
 
-![Figure 4. Service-probe traffic (DNS, HTTP, Portmap, NBSS, SMB, Rlogin, RMI) to 10.0.2.5 during the scan.](screenshots/s4.png)
+![Figure 4. Service-probe traffic (DNS, HTTP, Portmap, NBSS, SMB, Rlogin, RMI) to 10.0.2.5 during the scan.](Screenshots/s4.png)
 
 *Figure 4. Service-probe traffic (DNS, HTTP, Portmap, NBSS, SMB, Rlogin, RMI) to 10.0.2.5 during the scan.*
 
@@ -44,11 +44,11 @@ Hydra could not complete the connection: kex error — no match for method mac a
 
 Metasploitable’s SSH server (OpenSSH 4.7p1, 2008-era) only offers legacy MAC algorithms that modern Hydra/OpenSSH clients no longer support by default. In Wireshark, the SSHv2 packets show the client and server exchanging protocol/key-exchange information, then the connection closing cleanly with FIN,ACK right after — proof the handshake broke down before any login was attempted. This is a realistic finding in its own right: an outdated SSH stack can block an automated tool even when the credentials would otherwise work.
 
-![Figure 5. Hydra’s SSH attempt fails: no matching MAC algorithm between client and server.](screenshots/s5.png)
+![Figure 5. Hydra’s SSH attempt fails: no matching MAC algorithm between client and server.](Screenshots/s5.png)
 
 *Figure 5. Hydra’s SSH attempt fails: no matching MAC algorithm between client and server.*
 
-![Figure 6. SSHv2 key exchange starts, then the connection closes (FIN, ACK) before any login attempt.](screenshots/s6.png)
+![Figure 6. SSHv2 key exchange starts, then the connection closes (FIN, ACK) before any login attempt.](Screenshots/s6.png)
 
 *Figure 6. SSHv2 key exchange starts, then the connection closes (FIN, ACK) before any login attempt.*
 
@@ -65,11 +65,11 @@ FTP has no such compatibility barrier, and since it transmits in plaintext, ever
 
 A grep msfadmin /usr/share/wordlists/rockyou.txt check confirmed the account’s actual password, msfadmin, was not in that wordlist at all, so this run was interrupted (Ctrl+C) rather than left to complete — it would never have succeeded.
 
-![Figure 7. Hydra’s FTP attack against rockyou.txt in progress (16 parallel tasks).](screenshots/s7.png)
+![Figure 7. Hydra’s FTP attack against rockyou.txt in progress (16 parallel tasks).](Screenshots/s7.png)
 
 *Figure 7. Hydra’s FTP attack against rockyou.txt in progress (16 parallel tasks).*
 
-![Figure 8. Every password Hydra tries is visible in plaintext, since FTP sends credentials unencrypted.](screenshots/s8.png)
+![Figure 8. Every password Hydra tries is visible in plaintext, since FTP sends credentials unencrypted.](Screenshots/s8.png)
 
 *Figure 8. Every password Hydra tries is visible in plaintext, since FTP sends credentials unencrypted.*
 
@@ -88,27 +88,27 @@ Hydra returned:
 
 In Wireshark, the matching FTP response packet read 230 Login successful. — the server’s own confirmation that the credentials msfadmin / msfadmin were accepted.
 
-![Figure 9. Hydra re-run against the small custom wordlist, ~/Desktop/password.txt.](screenshots/s9.png)
+![Figure 9. Hydra re-run against the small custom wordlist, ~/Desktop/password.txt.](Screenshots/s9.png)
 
 *Figure 9. Hydra re-run against the small custom wordlist, ~/Desktop/password.txt.*
 
-![Figure 10. Wireshark picking up the new round of FTP activity against 10.0.2.5.](screenshots/s10.png)
+![Figure 10. Wireshark picking up the new round of FTP activity against 10.0.2.5.](Screenshots/s10.png)
 
 *Figure 10. Wireshark picking up the new round of FTP activity against 10.0.2.5.*
 
-![Figure 11. PASS attempts from the custom wordlist, visible in plaintext.](screenshots/s11.png)
+![Figure 11. PASS attempts from the custom wordlist, visible in plaintext.](Screenshots/s11.png)
 
 *Figure 11. PASS attempts from the custom wordlist, visible in plaintext.*
 
-![Figure 12. The attempt continues through the short custom list.](screenshots/s12.png)
+![Figure 12. The attempt continues through the short custom list.](Screenshots/s12.png)
 
 *Figure 12. The attempt continues through the short custom list.*
 
-![Figure 13. PASS msfadmin sent — the correct password, reached within the small custom list.](screenshots/s13.png)
+![Figure 13. PASS msfadmin sent — the correct password, reached within the small custom list.](Screenshots/s13.png)
 
 *Figure 13. PASS msfadmin sent — the correct password, reached within the small custom list.*
 
-![Figure 14. — 1 valid password found.](screenshots/s14.png)
+![Figure 14. — 1 valid password found.](Screenshots/s14.png)
 
 *Figure 14. — 1 valid password found.*
 
@@ -127,7 +127,7 @@ PASS msfadmin
 
 This is the strongest single piece of evidence in the capture: the server’s own banner, the login exchange, and its explicit acceptance, all in one readable transcript.
 
-![Figure 15. Follow TCP Stream: full login exchange ending in 230 Login successful — the strongest evidence in the capture.](screenshots/s15.png)
+![Figure 15. Follow TCP Stream: full login exchange ending in 230 Login successful — the strongest evidence in the capture.](Screenshots/s15.png)
 
 *Figure 15. Follow TCP Stream: full login exchange ending in 230 Login successful — the strongest evidence in the capture.*
 
